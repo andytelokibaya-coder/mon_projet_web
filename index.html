@@ -286,5 +286,218 @@
   <!--========================================================
       JAVASCRIPT : INTERACTIVITE SIMPLE ET LISIBLE
       ======================================================-->
+      <script>
+        // 1. Données des projets (facile à modifier ou enrichir)
+        const PROJECTS = [
+          {
+            title: 'Offensive Desk',
+            badge: 'SAE-PPE ° Saas & E-Commerce',
+            categories: ['security-projects'],
+            summary : "Projet universitaire SAE-PPE : plateforme Saas & e-commerce d'audit de sécurité applicative et centraliser des rapports de synthèse clairs à destination des équipes techniques et décideur.",
+            Stack : ["HTML5", 'CSS3', 'JavaScript', 'Architecture SaaS', 'Sécurité Web'],
+            highlights : [
+              "Parcours clair reliant catalogue de prestations d'audit, commande et consultation de rapports.",
+              "Mise en avant des animaux des niveaux de criticité et recommandations actionnables de remédiation.",
+              "Interface sobre et lisible adaptée à la consultation technique et managériale."
+            ]
+          },
+          {
+            title: 'Webographie Faune & Flore',
+            badge: 'Projet Web Interactif',
+            categories: ['frontend'],
+            summary: 'Projet web interactif dédié à la faune et la flore avec organisation documentaire et navigation fluide.',
+            concept: 'Création d’une webographie interactive permettant d’explorer des fiches et ressources liées à la biodiversité locale et naturelle de manière structurée et pédagogique.',
+            stack: ['HTML5', 'CSS3', 'JavaScript', 'Structuration éditoriale'],
+            highlights: [
+              'Organisation claire des contenus pour faciliter la consultation et la recherche d’informations.',
+              'Mise en page responsive respectant la hiérarchie typographique et le confort de lecture.',
+              'Interactions légères et rapides sans surcharge graphique.'
+            ]
+          },
+          {
+          title: 'Boutique & Vitrine Front-End',
+          badge: 'Front-End · UI/UX',
+          categories: ['frontend'],
+          summary: 'Interface e-commerce et sites vitrines responsives soignés avec attention au design et à l’UX.',
+          concept: 'Développement d’interfaces vitrines et de parcours d’achat front-end mettant l’accent sur la clarté visuelle, la réactivité mobile et la fluidité des micro-interactions.',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'UI/UX'],
+          highlights: [
+            'Grilles adaptatives optimisées du smartphone au grand écran.',
+            'Soins particuliers sur les espacements, contrastes et appels à l’action.',
+            'Structuration modulaire des composants d’interface.'
+          ]
+        },
+        {
+          title: 'Uchronia Manga & Univers Visuel',
+          badge: 'Création Narrative & Visuelle',
+          categories: ['security-projects', 'frontend'],
+          summary: 'Projet créatif narratif et illustratif inspiré de l’histoire précoloniale d’Afrique centrale / Royaume Kongo.',
+          concept: 'Développement d’un univers uchronique et visuel mêlant narration, direction artistique et mise en scène web inspirée de l’histoire et des symboles du Royaume Kongo et d’Afrique centrale.',
+          stack: ['Direction Artistique', 'Narration', 'HTML5', 'CSS3', 'JavaScript'],
+          highlights: [
+            'Identité visuelle immersive mettant en valeur un récit uchronique original.',
+            'Cohérence entre univers graphique, ambiance sombre et présentation des chapitres/personnages.',
+            'Espace d’expérimentation créative allié au développement web.'
+          ]
+        }
+      ];
+
+      //2. Gestion du thème Sombre / Clair
+      const themeToogleBtn = document.getElementId('theme-toggle');
+
+      function setTheme(theme) {
+        document.body.classList.toogle('Light-theme', theme === 'light');
+        try {
+          localStorage.setItem('portfolio-theme', theme);
+        } catch (e) {}
+      }
+
+      // Charger le thème sauvegardé au démarrage
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') setTheme('light');
+      } catch (e) {}
+
+      themeToogleBtn.addEventListener('click', () => {
+        const isLight = document.body.classList.contains('light-theme');
+        setTheme(isLight ? 'dark' : 'light');
+      });
+
+      // 3. Menu mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toogle('open');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) =>{
+        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      });
+
+      // 4. Affichage et filtrage des projets
+    const projectsGrid = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((project) => project.categories.includes(filter));
+
+      projectsGrid.innerHTML = filtered.map((project, index) => `
+        <article class="card project-card" data-title="${project.title}" tabindex="0">
+          <div>
+            <span class="card-badge">${project.badge}</span>
+            <h3 class="card-title">${project.title}</h3>
+            <p class="card-text">${project.summary}</p>
+          </div>
+          <div class="card-footer">
+            <div class="tech-list">
+              ${project.stack.slice(0, 3).map((tech) => `<span class="tech-pill">${tech}</span>`).join('')}
+            </div>
+            <span class="card-link">Détails →</span>
+          </div>
+        </article>
+      `).join('');
+
+      // Rendre chaque carte cliquable pour ouvrir la modale
+      projectsGrid.querySelectorAll('.project-card').forEach((card) => {
+        const openDetails = () => {
+          const project = PROJECTS.find((p) => p.title === card.dataset.title);
+          if (project) openModal(project);
+        };
+        card.addEventListener('click', openDetails);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetails();
+          }
+        });
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // 5. Fenêtre modale de détails
+    const modal = document.getElementById('project-modal');
+
+    function openModal(project) {
+      document.getElementById('modal-badge').textContent = project.badge;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-concept').textContent = project.concept;
+      document.getElementById('modal-stack').innerHTML = project.stack
+        .map((item) => `<span class="tech-pill">${item}</span>`)
+        .join('');
+      document.getElementById('modal-highlights').innerHTML = project.highlights
+        .map((point) => `<li>${point}</li>`)
+        .join('');
+
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 6. Copie de l'e-mail & validation du formulaire
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = document.getElementById('contact-email').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyEmailBtn.textContent = 'Copié';
+      copyFeedback.textContent = 'Adresse e-mail copiée dans le presse-papiers.';
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copier';
+        copyFeedback.textContent = '';
+      }, 2500);
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      if (!name || !email || !message || !email.includes('@')) {
+        formFeedback.className = 'form-feedback error';
+        formFeedback.textContent = 'Veuillez remplir correctement tous les champs obligatoires.';
+        return;
+      }
+
+      formFeedback.className = 'form-feedback success';
+      formFeedback.textContent = `Merci ${name} ! Votre message a bien été pris en compte.`;
+      contactForm.reset();
+    });
+
+    // Initialisation au chargement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderProjects();
+      </script>
 </body>
 </html>
