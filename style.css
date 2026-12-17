@@ -19,5 +19,119 @@
     --accent-border:rgba(56, 189, 248, 0.25);
     --text-on-accent:#020617;
     --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+    /*body light*/
+    --bg-page-light:#7d8597;
+    --text-main-light:#c1d3fe;
 }
 
+/*=========================================================
+    Font-family of page and margin
+    ======================================================*/
+
+* {
+    font-family: -apple-system, BlinkMacSystemFont,"Segoe UI", sans-serif;
+    margin: 1px;
+}
+
+
+/*============================================================
+    BODY COLOR'S
+    ==========================================================*/
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    margin: 0 12px;
+    transition: all 0.3s;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    margin: 0 10px 10px 0;
+}
+
+body.light {
+    background-color: var(--bg-page-light);
+    color: var(--text-main-light);
+    transition: all 0.3s;
+}
+
+/*===================================================
+    2. HEADER SECTION
+    =================================================*/
+
+section.header {
+    background-color: var(--bg-header);
+}
+
+header.header{
+    position: sticky;
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px;
+    margin-left: -1px;
+    width: 98.8%;
+    height: 6vh;
+    backdrop-filter: blur(12px);
+    text-align: justify;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.name{
+    justify-content: space-between;
+}
+
+span.acronym{
+    background-color: var(--bg-surface);
+    border-radius: 9px;
+    padding: 6px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+span.statue{
+    margin: 0 0  0 13px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 15px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+span.but {
+    color: #80ed99;
+}
+
+.links {
+   text-align: center;
+}
+
+.links a{
+    display: inline-block;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-align: center;
+    padding: 8px;
+}
+
+.links a:hover {
+    background-color: var(--bg-pill);
+    border-radius: 8px;
+    color: var(--accent);
+    transform: translateY(-7px);
+    transition: all 0.3s;
+}
+
+button.light {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    padding: 8px;
+    color: var(--accent);
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+button.light:hover {
+    transform: scale(1.1);
+    transition: all 0.3s;
+}
